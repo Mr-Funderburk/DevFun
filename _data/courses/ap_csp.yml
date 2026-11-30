@@ -277,8 +277,8 @@ units:
   - title: "Simulations"
     lessons:
       - title: "Simulations"
-        file: ""
-        description: ""
+        file: "simulations.html"
+        description: "Modeling real-world phenomena, abstraction in models, Monte Carlo methods, and interactive simulation labs."
         topics:
           - "Net Logo"
           - "Bridge Building"

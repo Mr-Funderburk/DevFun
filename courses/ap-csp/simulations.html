@@ -1,0 +1,215 @@
+---
+course: ap_csp
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AP CSP Lesson - Simulations: Modeling real-world phenomena, abstraction in models, Monte Carlo methods, and interactive simulation labs.">
+    <title>Simulations | AP CSP</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/DevFun/css/main.css">
+    <link rel="stylesheet" href="/DevFun/css/code-window.css">
+
+    <script src="/DevFun/js/prism.min.js" defer></script>
+    <script src="/DevFun/js/prism-gml.js" defer></script>
+    <script src="/DevFun/js/code-window.js" defer></script>
+    <script src="/DevFun/js/main.js" defer></script>
+    <script src="/DevFun/js/lesson.js" defer></script>
+</head>
+<body>
+
+    {% include header.html %}
+    {% include lesson-sidebar.html %}
+
+    <main class="container">
+        <article class="lesson-container">
+            <div class="lesson-header-nav">
+                <nav class="breadcrumb">
+                    <a href="/DevFun/index.html">Home</a>
+                    <span class="separator">/</span>
+                    <a href="/DevFun/index.html#courses">Courses</a>
+                    <span class="separator">/</span>
+                    <a href="index.html">AP CSP</a>
+                    <span class="separator">/</span>
+                    <span>Simulations</span>
+                </nav>
+
+                <button type="button" class="lesson-sidebar-toggle-btn" id="lessonSidebarToggle" aria-label="Toggle course lessons sidebar" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <span>Lessons</span>
+                </button>
+            </div>
+            
+            <header class="lesson-header">
+                <h1>Simulations &amp; Computational Modeling</h1>
+                <p class="lesson-subtitle">Explore how computer scientists use abstraction, randomness, and mathematical models to test complex real-world scenarios safely and efficiently.</p>
+            </header>
+
+            <div class="lesson-content">
+
+                <blockquote>
+                    <strong>AP CSP Exam Alignment (Big Idea 3: Algorithms &amp; Programming)</strong>
+                    <p><strong>Simulations</strong> are tested on the AP Computer Science Principles exam (<strong>Topic AAP-3.F</strong>). You will be expected to explain why simulations are used, identify how abstraction simplifies real-world complexity, and analyze bias or limitations in a simulation's design.</p>
+                </blockquote>
+
+                <h2><span class="step-num">1.</span> What is a Simulation?</h2>
+                <p>A <strong>simulation</strong> is a computer program or computational model that imitates the behavior of a real-world system, process, or phenomenon over time. By changing input parameters (variables), scientists and engineers can observe different outcomes without altering the physical world.</p>
+
+                <div style="margin: 24px 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color, #e1e4e8); box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+                        <iframe 
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
+                            src="https://www.youtube.com/embed/zWz7lUYFtEo" 
+                            title="CodeHS: Simulations in Computer Science" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <h2><span class="step-num">2.</span> Why Do We Use Simulations?</h2>
+                <p>When real-world experiments are impractical, simulations offer a powerful alternative. On the AP CSP exam, simulations are chosen over physical testing for four primary reasons:</p>
+
+                <table class="truth-table">
+                    <thead>
+                        <tr>
+                            <th>Advantage</th>
+                            <th>Why Physical Testing Fails</th>
+                            <th>Simulation Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Safety</strong></td>
+                            <td>Testing directly in the real world could injure or kill human subjects or damage critical infrastructure.</td>
+                            <td>Flight simulators for emergency landing training; crash-test physics models; nuclear reactor meltdown drills.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cost &amp; Resources</strong></td>
+                            <td>Building full-scale prototypes or repeating physical trials consumes massive budgets and raw materials.</td>
+                            <td>Testing bridge structural stress loads before pouring concrete; aerodynamic wind-tunnel software for aircraft wings.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time Compression</strong></td>
+                            <td>Real-world processes happen too slowly (centuries) or too rapidly (nanoseconds) for human observation.</td>
+                            <td>Modeling 100 years of climate change or ecosystem population shifts in 10 seconds.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Scale &amp; Accessibility</strong></td>
+                            <td>The environment is physically unreachable or too microscopic to manipulate directly.</td>
+                            <td>Simulating galaxy collisions, black hole gravity, or molecular protein folding.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2><span class="step-num">3.</span> Abstraction &amp; Limitations in Simulations</h2>
+                <p>Every simulation relies on <strong>abstraction</strong>—removing unnecessary real-world details to focus on the variables that matter most. For example, a traffic simulation might model vehicle speed, brake distance, and traffic light timing while ignoring the color of the cars or the radio stations drivers are listening to.</p>
+
+                <blockquote class="quote">
+                    <strong>Key AP Exam Concept: Bias &amp; Simplifying Assumptions</strong>
+                    <p>Because simulations simplify reality, they are never 100% accurate. If a programmer leaves out an important real-world factor—or writes assumptions based on incomplete data—the simulation will introduce <strong>bias</strong> and produce inaccurate predictions.</p>
+                </blockquote>
+
+                <h2><span class="step-num">4.</span> Coding a Simple Simulation in Python</h2>
+                <p>Many simulations use <strong>random number generation</strong> (such as Python's <code>random</code> module) to model unpredictable real-world events—a technique known as a <strong>Monte Carlo simulation</strong>. Below is a simulation that models flipping a weighted coin 10,000 times to estimate probability:</p>
+
+                <div class="code-window">
+                    <div class="code-window-header">
+                        <div class="code-window-left">
+                            <div class="window-dots dots-mac">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <span class="window-filename">coin_simulation.py</span>
+                        </div>
+                        <div class="code-window-right">
+                            <span class="code-lang-badge">Python</span>
+                            <button class="copy-code-btn" type="button" aria-label="Copy code to clipboard">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                                </svg>
+                                <span>Copy code</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="code-window-body">
+                        <pre><code class="language-python">import random
+
+def simulate_coin_flips(trials, heads_chance=0.50):
+    heads_count = 0
+    tails_count = 0
+
+    for _ in range(trials):
+        # Generate a random float between 0.0 and 1.0
+        if random.random() < heads_chance:
+            heads_count += 1
+        else:
+            tails_count += 1
+
+    print(f"Total Trials: {trials}")
+    print(f"Heads: {heads_count} ({(heads_count / trials) * 100:.2f}%)")
+    print(f"Tails: {tails_count} ({(tails_count / trials) * 100:.2f}%)")
+
+# Run the simulation 10,000 times
+simulate_coin_flips(10000, heads_chance=0.50)</code></pre>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h2><span class="step-num">Interactive Exploration Lab:</span> Test Real Simulations</h2>
+                <p>Explore the interactive simulation platforms below to see how changing variables and rules impacts complex systems in real time.</p>
+
+                <blockquote>
+                    <p><strong>Lab Station 1: Multi-Agent Complex Systems (NetLogo)</strong></p>
+                    <p>Visit <a href="https://www.netlogo.org/index" target="_blank" rel="noopener noreferrer">NetLogo Web &amp; Models Library</a> to experiment with agent-based simulations in biology, physics, and social science (try models like <em>Fire</em> for forest fire spread, <em>Wolf Sheep Predation</em> for ecosystems, or <em>Traffic Basic</em> for highway bottlenecks).</p>
+                    <ul>
+                        <li>Adjust the sliders (such as tree density or predator reproduction rates) and observe how small parameter changes cause dramatic tipping points.</li>
+                    </ul>
+                </blockquote>
+
+                <blockquote>
+                    <p><strong>Lab Station 2: Structural Engineering Physics (Bridge Builder)</strong></p>
+                    <p>Launch <a href="https://www.crazygames.com/game/bridge-builder-eoi" target="_blank" rel="noopener noreferrer">Bridge Builder</a> to test structural mechanics and tension/compression forces.</p>
+                    <ul>
+                        <li>Design a bridge within a strict budget, then run the physics simulation to see whether your structure holds under the weight of moving vehicles—and notice which beams turn red under maximum stress!</li>
+                    </ul>
+                </blockquote>
+
+                <blockquote>
+                    <p><strong>Bonus Exploration: Interactive Science &amp; Epidemic Models</strong></p>
+                    <ul>
+                        <li><strong>PhET Interactive Simulations (CU Boulder):</strong> <a href="https://phet.colorado.edu/" target="_blank" rel="noopener noreferrer">phet.colorado.edu</a> &mdash; Experiment with gravity, orbital mechanics, electric circuits, and wave interference.</li>
+                        <li><strong>Simulating an Epidemic (Primer):</strong> <a href="https://www.youtube.com/watch?v=gxAaO2rsdIs" target="_blank" rel="noopener noreferrer">Watch how parameter changes affect disease spread</a> &mdash; A visual breakdown of how quarantine, travel, and transmission rates alter simulation curves.</li>
+                    </ul>
+                </blockquote>
+
+                <h2>Check Your Understanding</h2>
+                <ol>
+                    <li>Give two real-world scenarios where a computer simulation is superior to performing a physical experiment, and explain why.</li>
+                    <li>In the <strong>Bridge Builder</strong> simulation, name two real-world physical factors that the game <em>abstracts away</em> (ignores) to keep the simulation playable in a browser.</li>
+                    <li>While experimenting in <strong>NetLogo</strong>, what simulation did you run, which slider/variable did you change, and how did it alter the final outcome?</li>
+                    <li>How can an abstraction choice made by a programmer introduce <strong>bias</strong> into a simulation's results?</li>
+                </ol>
+
+            </div>
+
+            {% include lesson-nav.html %}
+        </article>
+    </main>
+
+    {% include footer.html %}
+</body>
+</html>

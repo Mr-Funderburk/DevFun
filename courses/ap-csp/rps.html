@@ -1,0 +1,193 @@
+---
+course: ap_csp
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AP CSP Project - Rock, Paper, Scissors Monte Carlo Simulation: Model thousands of automated matches in Python to analyze probability and win distributions.">
+    <title>Project: Rock, Paper, Scissors Simulation | AP CSP</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/DevFun/css/main.css">
+    <link rel="stylesheet" href="/DevFun/css/code-window.css">
+
+    <script src="/DevFun/js/prism.min.js" defer></script>
+    <script src="/DevFun/js/prism-gml.js" defer></script>
+    <script src="/DevFun/js/code-window.js" defer></script>
+    <script src="/DevFun/js/main.js" defer></script>
+    <script src="/DevFun/js/lesson.js" defer></script>
+</head>
+<body>
+
+    {% include header.html %}
+    {% include lesson-sidebar.html %}
+
+    <main class="container">
+        <article class="lesson-container">
+            <div class="lesson-header-nav">
+                <nav class="breadcrumb">
+                    <a href="/DevFun/index.html">Home</a>
+                    <span class="separator">/</span>
+                    <a href="/DevFun/index.html#courses">Courses</a>
+                    <span class="separator">/</span>
+                    <a href="index.html">AP CSP</a>
+                    <span class="separator">/</span>
+                    <span>Project: Rock, Paper, Scissors Simulation</span>
+                </nav>
+
+                <button type="button" class="lesson-sidebar-toggle-btn" id="lessonSidebarToggle" aria-label="Toggle course lessons sidebar" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <span>Lessons</span>
+                </button>
+            </div>
+            
+            <header class="lesson-header">
+                <h1>Project: Rock, Paper, Scissors Simulation</h1>
+                <p class="lesson-subtitle">Apply computational modeling and Monte Carlo simulation principles to run thousands of automated CPU matches and analyze statistical probability.</p>
+            </header>
+
+            <div class="lesson-content">
+
+                <blockquote>
+                    <strong>Connecting to Simulations &amp; Abstraction</strong>
+                    <p>In our previous lesson, we saw how computer scientists use <strong>time compression</strong> and <strong>randomness</strong> (Monte Carlo simulations) to observe thousands of trials in a fraction of a second. Instead of playing 1,000 rounds of Rock, Paper, Scissors by hand with a partner, you will build a Python simulation that pits two computer players against each other—abstracting away hand gestures and human psychology to test pure mathematical probability.</p>
+                </blockquote>
+
+                <h2><span class="step-num">1.</span> Project Overview</h2>
+                <p>Your goal is to write a complete Python program <strong>from scratch</strong> that simulates two automated computer players (<code>CPU 1</code> and <code>CPU 2</code>) competing in Rock, Paper, Scissors over a user-defined number of rounds.</p>
+
+                <p>Mathematically, when two players select uniformly at random from three equal options, there are 9 equally likely pairings: <strong>3 ties</strong> (33.33%), <strong>3 wins for Player 1</strong> (33.33%), and <strong>3 wins for Player 2</strong> (33.33%). By running your simulation across 10, 100, and 1,000+ rounds, you will observe how experimental results converge toward theoretical probability as sample size increases.</p>
+
+                <h2><span class="step-num">2.</span> Core Program Requirements</h2>
+                <p>Design and organize your program using clean, modular functions, dictionaries or lists, conditionals, and loops. Your finished simulation must include the following components:</p>
+
+                <ol>
+                    <li><strong>Random Move Selection:</strong> Use Python's <code>random</code> module so both computer players independently select a random choice (<code>Rock</code>, <code>Paper</code>, or <code>Scissors</code>) during each round.</li>
+                    <li><strong>Rule Evaluation &amp; Winner Logic:</strong> Compare the two selections using conditional logic to determine whether the round resulted in a tie or which move won based on standard rules:
+                        <ul>
+                            <li><strong>Rock</strong> crushes <strong>Scissors</strong></li>
+                            <li><strong>Paper</strong> covers <strong>Rock</strong></li>
+                            <li><strong>Scissors</strong> cuts <strong>Paper</strong></li>
+                        </ul>
+                    </li>
+                    <li><strong>Optional Turn-by-Turn Output:</strong> Include a boolean toggle parameter (such as <code>show_turns=False</code>) on your single-round function so you can print individual match results when testing small batches, while keeping console output clean when running 1,000+ trials.</li>
+                    <li><strong>Win &amp; Tie Tracking:</strong> Maintain running counts for every outcome—tracking total wins for each move option as well as total ties across the simulation.</li>
+                    <li><strong>Multi-Round Simulation Runner:</strong> Create a main simulation function that accepts the number of games to simulate, executes the round logic that many times, and triggers a final summary report.</li>
+                    <li><strong>Statistical Summary Report:</strong> At the end of the simulation, display the total number of wins and the calculated win percentage (rounded to two decimal places) for each choice and for ties.</li>
+                </ol>
+
+                <blockquote class="code-explanation">
+                    <strong>Design Tip: Using Dictionaries for Clean Rule Lookups</strong>
+                    <p>Instead of writing a long chain of nested <code>if / elif</code> statements for every possible pairing, consider storing the game rules in a Python dictionary where each key maps to the list of choices it beats (or is beaten by). Not only does this reduce repetitive code, it also makes expanding the game for extra credit dramatically easier!</p>
+                </blockquote>
+
+                <h2><span class="step-num">3.</span> Expected Simulation Behavior</h2>
+                <p>When your simulation runs for <strong>1,000 trials</strong>, your summary output should resemble the structure below (exact numbers will vary slightly due to randomness):</p>
+
+                <table class="truth-table">
+                    <thead>
+                        <tr>
+                            <th>Outcome Category</th>
+                            <th>Sample Count (out of 1,000)</th>
+                            <th>Sample Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Rock</strong></td>
+                            <td>218 wins</td>
+                            <td>21.8%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Paper</strong></td>
+                            <td>229 wins</td>
+                            <td>22.9%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Scissors</strong></td>
+                            <td>215 wins</td>
+                            <td>21.5%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tie</strong></td>
+                            <td>338 wins</td>
+                            <td>33.8%</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <hr>
+
+                <h2><span class="step-num">4.</span> Extra Credit: Rock, Paper, Scissors, Lizard, Spock</h2>
+                <p>Want an extra challenge? Expand your simulation to support the five-weapon variant popularized by <em>The Big Bang Theory</em>: <strong>Rock, Paper, Scissors, Lizard, Spock</strong>.</p>
+
+                <p>Adding two new choices increases the total possible matchups from 9 to <strong>25</strong>, requiring your decision logic to check multiple winning/losing conditions per choice:</p>
+
+                <table class="truth-table">
+                    <thead>
+                        <tr>
+                            <th>Choice</th>
+                            <th>Defeats (2 Choices)</th>
+                            <th>Defeated By (2 Choices)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Rock</strong></td>
+                            <td>Scissors, Lizard</td>
+                            <td>Paper, Spock</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Paper</strong></td>
+                            <td>Rock, Spock</td>
+                            <td>Scissors, Lizard</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Scissors</strong></td>
+                            <td>Paper, Lizard</td>
+                            <td>Rock, Spock</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lizard</strong></td>
+                            <td>Paper, Spock</td>
+                            <td>Rock, Scissors</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Spock</strong></td>
+                            <td>Rock, Scissors</td>
+                            <td>Lizard, Paper</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <ul>
+                    <li><strong>Extra Credit Requirements:</strong> All five choices must be selected randomly by both CPUs, all 25 matchup combinations must resolve accurately, and your final statistics table must report win counts and percentages for all five options plus ties.</li>
+                    <li><strong>Probability Check:</strong> With 5 equally likely choices, notice how the theoretical tie rate drops from <strong>33.33%</strong> (3 out of 9) down to <strong>20.0%</strong> (5 out of 25)!</li>
+                </ul>
+
+                <h2><span class="step-num">5.</span> Testing &amp; Analysis Questions</h2>
+                <p>Before submitting your Python file, verify your program and be ready to answer the following questions:</p>
+                <ol>
+                    <li>Run your simulation with <code>show_turns=True</code> for 5 rounds to verify that every matchup resolves according to the rules.</li>
+                    <li>Compare your percentage results when running <strong>10 games</strong> versus <strong>10,000 games</strong>. Why do the percentages stabilize closer to theoretical probability at 10,000 trials?</li>
+                    <li>What real-world human factors does this simulation <strong>abstract away</strong> compared to two people playing Rock, Paper, Scissors in person?</li>
+                </ol>
+
+            </div>
+
+            {% include lesson-nav.html %}
+        </article>
+    </main>
+
+    {% include footer.html %}
+</body>
+</html>

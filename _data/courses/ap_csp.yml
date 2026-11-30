@@ -272,7 +272,7 @@ units:
         description: "Exploring socioeconomic, geographic, and demographic barriers to computing access, equity, and global influence."
         topics:
           - "The Digital Divide"
-        status: "coming_soon"
+        status: "published"
   
   - title: "Simulations"
     lessons:
@@ -282,7 +282,7 @@ units:
         topics:
           - "Net Logo"
           - "Bridge Building"
-        status: "coming_soon"
+        status: "published"
         
       - title: "Rock, Paper, Scissors"
         file: ""
@@ -562,7 +562,7 @@ units:
         description: "Reverse each word while preserving punctuation, contractions, and capitalization by position in Python."
         topics:
           - "Challenge"
-        status: "coming_soon"
+        status: "published"
 
   - title: "Create PT Prep"
     lessons:

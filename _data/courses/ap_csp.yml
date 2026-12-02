@@ -558,7 +558,7 @@ units:
         status: "published"
         
       - title: "DrowLasrever"
-        file: "word-reversal.html"
+        file: "challenge-word-reversal.html"
         description: "Reverse each word while preserving punctuation, contractions, and capitalization by position in Python."
         topics:
           - "Challenge"

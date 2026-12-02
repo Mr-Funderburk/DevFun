@@ -342,7 +342,7 @@ units:
         description: "Model thousands of automated matches in Python to analyze probability and win distributions."
         topics:
           - "Project"
-        status: "coming_soon"
+        status: "published"
   
   - title: "Data Compression"
     lessons:

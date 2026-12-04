@@ -282,7 +282,7 @@ units:
         topics:
           - "Alan Turing"
           - "Turing Test"
-        status: "coming_soon"
+        status: "published"
 
       - title: "What is AI?"
         file: ""

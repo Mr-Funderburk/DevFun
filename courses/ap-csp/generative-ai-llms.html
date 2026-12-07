@@ -1,0 +1,276 @@
+---
+course: ap_csp
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AP CSP Lesson - Generative AI & Large Language Models: Tokenization, probabilistic next-token prediction, temperature, and why hallucinations occur.">
+    <title>Generative AI &amp; Large Language Models | AP CSP</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/DevFun/css/main.css">
+    <link rel="stylesheet" href="/DevFun/css/code-window.css">
+
+    <script src="/DevFun/js/prism.min.js" defer></script>
+    <script src="/DevFun/js/prism-gml.js" defer></script>
+    <script src="/DevFun/js/code-window.js" defer></script>
+    <script src="/DevFun/js/main.js" defer></script>
+    <script src="/DevFun/js/lesson.js" defer></script>
+</head>
+<body>
+
+    {% include header.html %}
+    {% include lesson-sidebar.html %}
+
+    <main class="container">
+        <article class="lesson-container">
+            <div class="lesson-header-nav">
+                <nav class="breadcrumb">
+                    <a href="/DevFun/index.html">Home</a>
+                    <span class="separator">/</span>
+                    <a href="/DevFun/index.html#courses">Courses</a>
+                    <span class="separator">/</span>
+                    <a href="index.html">AP CSP</a>
+                    <span class="separator">/</span>
+                    <span>Generative AI &amp; LLMs</span>
+                </nav>
+
+                <button type="button" class="lesson-sidebar-toggle-btn" id="lessonSidebarToggle" aria-label="Toggle course lessons sidebar" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <span>Lessons</span>
+                </button>
+            </div>
+            
+            <header class="lesson-header">
+                <h1>Generative AI &amp; Large Language Models</h1>
+                <p class="lesson-subtitle">Look under the hood of modern chatbots to see how tokenization, probability distributions, and next-token prediction generate human-like text—and why they sometimes invent false facts.</p>
+            </header>
+
+            <div class="lesson-content">
+                <blockquote>
+                    <strong>Classification vs. Generation</strong>
+                    
+                    <p>Earlier AI systems focused on <strong>Classification</strong>—sorting existing inputs into labels (e.g., <em>Spam vs. Not Spam</em>). <strong>Generative AI</strong> goes a step further: it learns the statistical structure of massive datasets to synthesize brand-new text, images, audio, or source code.</p>
+                    
+                    <p>Let's see an example of a trained LLM: <a href="https://quickdraw.withgoogle.com/" target="_blank" rel="noopener">Google's Quick Draw</a></p>
+                </blockquote>
+
+                <h2><span class="step-num">Step 1.</span> Tokenization (Turning Text into Numbers)</h2>
+                <p>Just like we learned in our <em>Bits &amp; Bytes</em> and <em>ASCII</em> lessons, computers cannot read English words directly—they only process numbers. Before a <strong>Large Language Model (LLM)</strong> can process your prompt, a preprocessor breaks your text into chunks called <strong>tokens</strong> and maps each token to a numerical ID.</p>
+
+                <p>A token is not always a full word—it can be a whole word, part of a word, a space, or a punctuation mark (on average, 1 token &approx; 0.75 English words):</p>
+
+                <table class="truth-table">
+                    <thead>
+                        <tr>
+                            <th>Input Text</th>
+                            <th>Tokenized Pieces</th>
+                            <th>Numerical Token IDs</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>"Hello world!"</code></td>
+                            <td><code>["Hello", " world", "!"]</code></td>
+                            <td><code>[15496, 995, 0]</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>"unbelievable"</code></td>
+                            <td><code>["un", "believ", "able"]</code></td>
+                            <td><code>[403, 6667, 540]</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2><span class="step-num">Step 2:</span> Probabilistic Next-Token Prediction</h2>
+                <p>At its mathematical core, an LLM is a sophisticated <strong>next-token prediction engine</strong>. When you enter a prompt, the model does not look up answers in a database or "think" about an essay outline ahead of time. Instead, it computes a <strong>probability distribution</strong> over its entire vocabulary (~50,000 to 100,000+ tokens) to predict which single token is statistically most likely to come next.</p>
+
+                <p>Consider the incomplete prompt: <code>"The fastest land animal in the world is the..."</code></p>
+
+                <table class="truth-table">
+                    <thead>
+                        <tr>
+                            <th>Candidate Next Token</th>
+                            <th>Calculated Probability</th>
+                            <th>Outcome</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>" cheetah"</code></td>
+                            <td><strong>84.2%</strong></td>
+                            <td>Selected! Appended to prompt, and the loop repeats for the next token.</td>
+                        </tr>
+                        <tr>
+                            <td><code>" peregrine"</code></td>
+                            <td>6.1%</td>
+                            <td>Less likely (fastest bird, not land animal).</td>
+                        </tr>
+                        <tr>
+                            <td><code>" pronghorn"</code></td>
+                            <td>2.4%</td>
+                            <td>Second-fastest land animal.</td>
+                        </tr>
+                        <tr>
+                            <td><code>" toaster"</code></td>
+                            <td>0.00001%</td>
+                            <td>Filtered out as statistically implausible.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>Once the model picks <code>" cheetah"</code>, it appends that token to the end of the prompt and runs the entire calculation again to predict the <em>next</em> token (such as <code>"."</code>), repeating one token at a time until it generates a special <code>&lt;END&gt;</code> token.</p>
+
+                <h2><span class="step-num">3.</span> Temperature &amp; Randomness</h2>
+                <p>If an LLM always picked the #1 highest-probability token every single time, its responses would be repetitive and robotic. To control creativity, engineers adjust a parameter called <strong>Temperature</strong>—connecting directly back to the <code>random</code> simulation concepts we studied earlier!</p>
+
+                <ul>
+                    <li><strong>Low Temperature (e.g., <code>0.0 &ndash; 0.2</code>):</strong> Nearly deterministic. The model almost always selects the highest-probability token. Ideal for writing code, math steps, or factual summaries.</li>
+                    <li><strong>High Temperature (e.g., <code>0.8 &ndash; 1.2</code>):</strong> Increases randomness, allowing lower-probability tokens to be sampled occasionally. Ideal for brainstorming stories or poetry, though it increases the risk of nonsense or errors.</li>
+                </ul>
+
+                <h2><span class="step-num">4.</span> Code Demonstration: A Tiny Markov Next-Word Predictor</h2>
+                <p>Real LLMs use billions of parameters and deep <strong>Transformer</strong> neural networks (which use an <em>Attention mechanism</em> to weigh how every word in a paragraph relates to every other word). However, you can build a miniature probabilistic text generator in Python using a simple dictionary of word transitions:</p>
+
+                <div class="code-window">
+                    <div class="code-window-header">
+                        <div class="code-window-left">
+                            <div class="window-dots dots-mac">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <span class="window-filename">mini_llm.py</span>
+                        </div>
+                        <div class="code-window-right">
+                            <span class="code-lang-badge">Python</span>
+                            <button class="copy-code-btn" type="button" aria-label="Copy code to clipboard">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                                </svg>
+                                <span>Copy code</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="code-window-body">
+                        <pre><code class="language-python">import random
+
+# Training corpus (tiny dataset)
+corpus = (
+    "the cat sat on the mat and the cat ate the fish "
+    "while the dog sat on the rug and watched the cat"
+)
+
+# Build a probabilistic transition table: word -> list of observed next words
+words = corpus.split()
+transitions = {}
+
+for i in range(len(words) - 1):
+    current_word = words[i]
+    next_word = words[i + 1]
+    transitions.setdefault(current_word, []).append(next_word)
+
+# Generate new text one token at a time using learned frequencies
+def generate_text(start_word, length=10):
+    current = start_word
+    output = [current]
+
+    for _ in range(length):
+        choices = transitions.get(current)
+        if not choices:
+            break
+        # Words appearing more often in training data have a higher probability
+        current = random.choice(choices)
+        output.append(current)
+
+    return " ".join(output)
+
+print("Learned transitions for 'the':", transitions["the"])
+print("Generated sentence:", generate_text("the", length=12))</code></pre>
+                    </div>
+                </div>
+
+                <h2><span class="step-num">5.</span> Why Do LLMs "Hallucinate"?</h2>
+                <blockquote>
+                    <strong>Key Limitation: Plausibility &ne; Truth</strong>
+                    <p>When an LLM confidently invents a fake court case, a nonexistent book citation, or an incorrect historical date, computer scientists call it a <strong>hallucination</strong>. Because the model is optimized to predict <em>statistically plausible-sounding sequences of words</em>—not to verify facts against truth—it will smoothly fabricate missing details rather than admit uncertainty.</p>
+                </blockquote>
+
+                <h2><span class="step-num">6.</span> Computing Bias in Generative AI</h2>
+                <p><strong>Computing bias</strong> occurs when a software system or AI model systematically produces unfair, skewed, or prejudiced outcomes that favor certain groups, perspectives, or assumptions over others. Just like hallucinations, bias in Large Language Models is not caused by personal hatred or conscious intent—it is a mathematical reflection of the data and design choices behind the model.</p>
+
+                <h3>How Bias Enters Generative Models</h3>
+                <p>Bias can enter a Generative AI pipeline at three distinct stages:</p>
+
+                <table class="truth-table">
+                    <thead>
+                        <tr>
+                            <th>Source of Bias</th>
+                            <th>How It Happens</th>
+                            <th>Real-World LLM Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Biased or Unbalanced Training Data</strong></td>
+                            <td>LLMs learn patterns from billions of pages of human-written internet text. Historical stereotypes, cultural imbalances, and online prejudices baked into that text get absorbed into the model's numerical weights.</td>
+                            <td>When asked to write a story about a <em>"CEO"</em> and a <em>"nurse,"</em> a model trained on biased text patterns may disproportionately default to male pronouns for the CEO and female pronouns for the nurse.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Representation &amp; Language Gaps</strong></td>
+                            <td>The vast majority of internet training text is written in English and reflects Western cultural norms, leaving other languages, dialects, and global perspectives underrepresented.</td>
+                            <td>A model performs noticeably worse—or produces inaccurate cultural assumptions—when prompted in non-English languages or regional dialects compared to standard American English.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Human Feedback &amp; Design Choices</strong></td>
+                            <td>During fine-tuning, human evaluators rate which model responses are "helpful" or "appropriate." The subjective viewpoints and blind spots of those human reviewers shape the model's final tone and boundaries.</td>
+                            <td>Content filters or safety rules designed around one cultural context may inadvertently block benign discussions or historical topics from another context.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Why Understanding Computing Bias Matters</h3>
+                <p>As organizations increasingly embed Generative AI into everyday decision-making, unchecked bias creates real-world consequences:</p>
+                <ul>
+                    <li><strong>Amplification at Scale:</strong> Unlike a single biased human decision, an automated AI system can process millions of resumes, loan summaries, or medical notes per day—multiplying subtle statistical biases across entire populations.</li>
+                    <li><strong>The Illusion of Objectivity:</strong> Because computers rely on math and code, users often assume AI outputs are 100% neutral and objective, making them less likely to question skewed recommendations.</li>
+                    <li><strong>Responsible Engineering &amp; Auditing:</strong> Recognizing how training data shapes model behavior empowers developers and everyday users to audit AI outputs, diversify training datasets, and keep humans in the loop for high-stakes decisions.</li>
+                </ul>
+
+                <blockquote>
+                    <strong>AP CSP Exam Connection (Topic IOC-1.D)</strong>
+                    <p>Remember the core rule for the AP CSP exam: <strong>algorithms do not create bias out of thin air—human choices in data collection, problem framing, and training examples introduce bias into computing systems.</strong></p>
+                </blockquote>
+
+                <h3>See It In Action</h3>
+                <p><a href="https://www.moralmachine.net/" target="_blank" rel="noopener">The Moral Machine</a></p>
+
+                <h2>Check Your Understanding</h2>
+                <ol>
+                    <li>Why must an LLM break input text into numerical <strong>tokens</strong> before processing a prompt?</li>
+                    <li>Explain why an LLM generating a paragraph is fundamentally different from a search engine looking up an exact web page.</li>
+                    <li>How does increasing the <strong>Temperature</strong> parameter change the behavior of a generative model?</li>
+                    <li>Look at the <code>mini_llm.py</code> code above. If you call <code>generate_text("the")</code>, why is <code>"cat"</code> more likely to be chosen next than <code>"rug"</code>?</li>
+                    <li>Using what you know about next-token probability, explain why an LLM might "hallucinate" a plausible-sounding but completely fake scientific citation.</li>
+                    <li>Explain how an LLM can produce biased or stereotypical responses even though its creators never explicitly programmed prejudiced <code>if / else</code> rules into the code.</li>
+                </ol>
+
+            </div>
+
+            {% include lesson-nav.html %}
+        </article>
+    </main>
+
+    {% include footer.html %}
+</body>
+</html>

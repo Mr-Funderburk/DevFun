@@ -1,0 +1,340 @@
+---
+course: ap_csp
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AP CSP Project - Tic Tac Toe Game Agent: Build a rule-based heuristic decision engine and explore experience-based reinforcement learning.">
+    <title>Project: Tic Tac Toe Game Agent | AP CSP</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/DevFun/css/main.css">
+    <link rel="stylesheet" href="/DevFun/css/code-window.css">
+
+    <script src="/DevFun/js/prism.min.js" defer></script>
+    <script src="/DevFun/js/prism-gml.js" defer></script>
+    <script src="/DevFun/js/code-window.js" defer></script>
+    <script src="/DevFun/js/main.js" defer></script>
+    <script src="/DevFun/js/lesson.js" defer></script>
+</head>
+<body>
+
+    {% include header.html %}
+    {% include lesson-sidebar.html %}
+
+    <main class="container">
+        <article class="lesson-container">
+            <div class="lesson-header-nav">
+                <nav class="breadcrumb">
+                    <a href="/DevFun/index.html">Home</a>
+                    <span class="separator">/</span>
+                    <a href="/DevFun/index.html#courses">Courses</a>
+                    <span class="separator">/</span>
+                    <a href="index.html">AP CSP</a>
+                    <span class="separator">/</span>
+                    <span>Project: Tic Tac Toe Game Agent</span>
+                </nav>
+
+                <button type="button" class="lesson-sidebar-toggle-btn" id="lessonSidebarToggle" aria-label="Toggle course lessons sidebar" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <span>Lessons</span>
+                </button>
+            </div>
+            
+            <header class="lesson-header">
+                <h1>Project: Tic Tac Toe Game Agent</h1>
+                <p class="lesson-subtitle">Compare traditional rule-based game programming against data-driven learning by engineering an automated Tic Tac Toe opponent in Python.</p>
+            </header>
+
+            <div class="lesson-content">
+
+                <blockquote>
+                    <strong>Connecting to Your AI Unit: Rules vs. Learning</strong>
+                    <p>In our <em>What is AI?</em> lesson, we explored the difference between <strong>Rule-Based Automation</strong> (where a programmer manually writes <code>if / else</code> decision logic) and <strong>Machine Learning</strong> (where an algorithm discovers winning strategies from experience and data). In this project, you will build a <strong>Rule-Based Heuristic Agent</strong> first—and optionally upgrade it into an <strong>Experience-Based Learning Agent</strong> for extra credit.</p>
+                </blockquote>
+
+                <h2><span class="step-num">1.</span> Understanding the Board Representation</h2>
+                <p>Even though Tic Tac Toe is played on a 3&times;3 visual grid, the starter code stores the game state in a single <strong>1D Python list</strong> of 9 strings (indices <code>0</code> through <code>8</code>). Each slot holds <code>" "</code> (empty), <code>"X"</code> (Player), or <code>"O"</code> (CPU).</p>
+
+                <table class="truth-table">
+                    <thead>
+                        <tr>
+                            <th>Left Column</th>
+                            <th>Center Column</th>
+                            <th>Right Column</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Index <code>0</code> (Top-Left)</td>
+                            <td>Index <code>1</code> (Top-Center)</td>
+                            <td>Index <code>2</code> (Top-Right)</td>
+                        </tr>
+                        <tr>
+                            <td>Index <code>3</code> (Middle-Left)</td>
+                            <td>Index <code>4</code> (Center Spot)</td>
+                            <td>Index <code>5</code> (Middle-Right)</td>
+                        </tr>
+                        <tr>
+                            <td>Index <code>6</code> (Bottom-Left)</td>
+                            <td>Index <code>7</code> (Bottom-Center)</td>
+                            <td>Index <code>8</code> (Bottom-Right)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2><span class="step-num">2.</span> Track 1 (Required): Rule-Based Heuristic Agent</h2>
+                <p>For the core assignment, complete the <code>cpu_turn()</code> function in the starter code. Your computer opponent must evaluate the current <code>board</code> list using a strict <strong>4-tier priority hierarchy</strong>—checking higher-priority rules completely before falling back to lower-priority rules:</p>
+
+                <ol>
+                    <li><strong>Priority 1 — Immediate Win Check:</strong> Scan all 8 winning lines (rows, columns, and diagonals). If the CPU already holds two spots in a line and the third spot is open (<code>" "</code>), place <code>cpu_marker</code> (<code>"O"</code>) in that winning spot and return:
+                        <br><code>"WIN: CPU found a winning move."</code></li>
+                    <li><strong>Priority 2 — Immediate Block Check:</strong> Scan all 8 winning lines. If the human player holds two spots in a line and the third spot is open, place <code>cpu_marker</code> in that spot to block them and return:
+                        <br><code>"BLOCK: CPU found an immediate threat."</code></li>
+                    <li><strong>Priority 3 — Center Control:</strong> If no immediate win or block exists and the center spot (index <code>4</code>) is open, place <code>cpu_marker</code> at index <code>4</code> and return:
+                        <br><code>"STRATEGY: CPU took the center spot."</code></li>
+                    <li><strong>Priority 4 — Fallback Move:</strong> If none of the conditions above apply, place <code>cpu_marker</code> in the first available empty spot (scanning indices <code>0</code> through <code>8</code>) and return:
+                        <br><code>"FALLBACK: No high-priority move; took the first available spot."</code></li>
+                </ol>
+
+                <blockquote>
+                    <strong>Common Pitfall: Check All 8 Lines Before Blocking!</strong>
+                    <p>Make sure your loop finishes checking <strong>all 8 winning combinations</strong> for a CPU win <em>before</em> it checks any line for a player block. If you check both win and block inside the same loop pass, the CPU might block a player on row 1 instead of taking its own winning move on row 3!</p>
+                </blockquote>
+
+                <h2><span class="step-num">3.</span> Starter Code</h2>
+                <p>Copy the starter code below into your Python IDE. Notice the commented-out <code>test_cpu(...)</code> calls at the bottom—uncomment them while developing so you can verify all four priority tiers without playing full games manually.</p>
+
+                <div class="code-window">
+                    <div class="code-window-header">
+                        <div class="code-window-left">
+                            <div class="window-dots dots-mac">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <span class="window-filename">tic_tac_toe_agent.py</span>
+                        </div>
+                        <div class="code-window-right">
+                            <span class="code-lang-badge">Python</span>
+                            <button class="copy-code-btn" type="button" aria-label="Copy code to clipboard">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                                </svg>
+                                <span>Copy code</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="code-window-body">
+                        <pre><code class="language-python">import random
+
+board = [" ", " ", " ", " ", " ", " ", " ", " ", " "]  # the current board state
+player_marker = "X"  # the player's marker
+cpu_marker = "O"     # the computer's marker
+is_player_turn = True  # True = player's turn; False = computer's turn
+
+
+def play_tic_tac_toe():
+    global is_player_turn
+    is_player_turn = random.choice([True, False])  # 50% chance for player to play first
+
+    while True:
+        draw_board()  # draw the current state of the board
+        play_turn()   # play a turn
+
+        if check_win():  # check for a win
+            if is_player_turn:
+                print("Player Wins!")
+            else:
+                print("CPU Wins!")
+            draw_board()
+            return
+
+        if check_cat():  # check for a tie game
+            print("Cat game!")
+            draw_board()
+            return
+
+        is_player_turn = not is_player_turn  # change the turn
+
+
+def play_turn():
+    # if it's the player's turn, run player_turn(), otherwise run cpu_turn()
+    if is_player_turn:
+        player_turn()
+    else:
+        print(cpu_turn())
+
+
+def check_cat():
+    # if a blank spot exists, the game is not over. Otherwise, it must be a tie.
+    for spot in board:
+        if spot == " ":
+            return False
+    return True
+
+
+def check_win():
+    # checks for a win based on whose turn it is currently
+    marker = player_marker if is_player_turn else cpu_marker
+
+    # Define the 8 possible winning combinations (indices of the board list)
+    win_conditions = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],  # rows
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],  # cols
+        [0, 4, 8], [2, 4, 6]              # diagonals
+    ]
+
+    # Check each condition
+    for combo in win_conditions:
+        if all(board[i] == marker for i in combo):
+            return True
+    return False
+
+
+def draw_board(draw_ids=False):
+    # draws the board in a 3x3 grid
+    if not draw_ids:
+        print("\nCurrent Board")
+        print(f" {board[0]} | {board[1]} | {board[2]} ")
+    else:
+        print("\nBoard IDs")
+        print(" 0 | 1 | 2 ")
+    print("-" * 11)
+
+    if not draw_ids:
+        print(f" {board[3]} | {board[4]} | {board[5]} ")
+    else:
+        print(" 3 | 4 | 5 ")
+    print("-" * 11)
+
+    if not draw_ids:
+        print(f" {board[6]} | {board[7]} | {board[8]} ")
+    else:
+        print(" 6 | 7 | 8 ")
+
+
+def player_turn():
+    while True:
+        draw_board(True)  # draw the id spots of the board
+        user = input("\nWhere would you like to place your mark? ")
+
+        # validate input
+        try:
+            user = int(user)
+        except ValueError:
+            print("You must input an integer!")
+            continue
+
+        # input in bounds?
+        if user < 0 or user >= len(board):
+            print("Your input is out of bounds! Select a valid id!")
+            continue
+
+        # ensure spot is not taken
+        if board[user] != " ":
+            print("That spot is taken! Here's the current board:")
+            draw_board()
+            continue
+
+        # input is valid - place marker
+        board[user] = player_marker
+        return
+
+
+def cpu_turn():
+    # TODO: Implement the 4-tier priority decision engine
+    # 1. WIN CHECK
+    # return "WIN: CPU found a winning move."
+
+    # 2. BLOCK CHECK
+    # return "BLOCK: CPU found an immediate threat."
+
+    # 3. CENTER
+    # return "STRATEGY: CPU took the center spot."
+
+    # 4. FIRST AVAILABLE SPOT
+    # return "FALLBACK: No high-priority move; took the first available spot."
+
+    # board is full? (this shouldn't happen)
+    return "Board is full"
+
+
+def test_cpu(test_case):
+    global board
+    board = test_case          # set the board state to the test_case
+    draw_board()               # show the current state
+    print(cpu_turn())          # print the strategy the computer wants to use
+    draw_board()               # show the result
+
+
+# Uncomment below to play a full game:
+# play_tic_tac_toe()
+
+# Test 1: Immediate win for CPU
+# test_cpu(["O", "O", " ", "X", "X", " ", " ", " ", " "])
+# test_cpu(["O", " ", " ", "O", "X", "X", " ", " ", " "])
+# test_cpu(["O", "X", "X", " ", "O", "X", " ", " ", " "])
+# test_cpu(["O", " ", " ", " ", "O", "X", "X", "X", " "])
+
+# Test 2: Immediate block
+# test_cpu(["X", "X", " ", "O", " ", " ", " ", "O", " "])
+# test_cpu(["X", " ", "O", "X", " ", " ", " ", "O", " "])
+# test_cpu(["X", "O", "O", "X", "X", " ", "O", " ", " "])
+
+# Test 3: Strategic center move
+# test_cpu(["X", " ", " ", " ", " ", " ", " ", " ", "O"])
+
+# Test 4: Fallback
+# test_cpu([" ", "O", " ", "X", "X", "O", " ", "X", " "])</code></pre>
+                    </div>
+                </div>
+
+                <h2><span class="step-num">4.</span> Track 2 (Extra Credit): Experience-Based Learning Agent</h2>
+                <p>Notice a major limitation of Track 1: even if a human player beats your CPU 50 times in a row using the exact same trap, <code>cpu_turn()</code> will fall for that exact same trap on game #51 because its rules are frozen in code.</p>
+
+                <p>For extra credit, build a <strong>Reinforcement Learning</strong> agent that improves from past game outcomes without hard-coded strategy rules:</p>
+
+                <blockquote>
+                    <p><strong>Extra Credit Challenge: <code>get_best_move()</code></strong></p>
+                    <ul>
+                        <li><strong>Track Game History:</strong> Convert the current <code>board</code> list into an immutable key (such as <code>"".join(board)</code> or <code>tuple(board)</code>) and record every <code>(board_state, chosen_index)</code> pair the CPU makes during a match.</li>
+                        <li><strong>Reward &amp; Penalize Outcomes:</strong> Maintain a dictionary mapping board states to move scores. When a game ends:
+                            <ul>
+                                <li>If the <strong>CPU wins</strong>, increase the score of every move it made during that game (e.g., <code>+3</code>).</li>
+                                <li>If the <strong>game ties</strong>, apply a small neutral/positive reward (e.g., <code>+1</code>).</li>
+                                <li>If the <strong>CPU loses</strong>, decrease the score of every move it made (e.g., <code>-2</code>).</li>
+                            </ul>
+                        </li>
+                        <li><strong>Select Best Move:</strong> Write <code>get_best_move()</code> to look up the current board state in your memory dictionary and pick the valid move with the highest historical score. If the board state has never been seen before (or no move has a positive score), return a <strong>random valid move</strong> so the agent keeps exploring.</li>
+                        <li><strong>Self-Play Training Loop:</strong> Run a simulation of <strong>5,000+ automated training games</strong> before playing against the CPU yourself, and observe how its win rate climbs!</li>
+                    </ul>
+                </blockquote>
+
+                <h2><span class="step-num">5.</span> Post-Project Reflection Questions</h2>
+                <p>Submit your completed Python file along with written answers to the following questions:</p>
+                <ol>
+                    <li><strong>Rule-Based vs. AI Classification:</strong> Using the criteria from our <em>What is AI?</em> lesson, explain why the Track 1 <code>cpu_turn()</code> function is considered <strong>rule-based heuristic automation</strong> rather than true Machine Learning.</li>
+                    <li><strong>Finding a Blind Spot:</strong> Play against your finished Track 1 CPU. Can you find a sequence of moves (such as setting up a two-way "fork") that still defeats your CPU? Why wasn't your algorithm able to stop it?</li>
+                    <li><strong>Scaling Complexity:</strong> Tic Tac Toe has fewer than 6,000 reachable board states, making it possible to either write complete priority rules or store past games in a Python dictionary. Why would both of those approaches fail for a game like <strong>Chess</strong> or <strong>Go</strong> (which has more board states than atoms in the observable universe), and how do modern neural networks solve that problem?</li>
+                </ol>
+
+            </div>
+
+            {% include lesson-nav.html %}
+        </article>
+    </main>
+
+    {% include footer.html %}
+</body>
+</html>

@@ -1,0 +1,145 @@
+---
+course: ap_csp
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AP CSP Lab - Training an AI Model with Google Teachable Machine: Supervised learning, training data quality, overfitting, and algorithmic bias.">
+    <title>Lab: Training an AI Model | AP CSP</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/DevFun/css/main.css">
+    <link rel="stylesheet" href="/DevFun/css/code-window.css">
+
+    <script src="/DevFun/js/prism.min.js" defer></script>
+    <script src="/DevFun/js/prism-gml.js" defer></script>
+    <script src="/DevFun/js/code-window.js" defer></script>
+    <script src="/DevFun/js/main.js" defer></script>
+    <script src="/DevFun/js/lesson.js" defer></script>
+</head>
+<body>
+
+    {% include header.html %}
+    {% include lesson-sidebar.html %}
+
+    <main class="container">
+        <article class="lesson-container">
+            <div class="lesson-header-nav">
+                <nav class="breadcrumb">
+                    <a href="/DevFun/index.html">Home</a>
+                    <span class="separator">/</span>
+                    <a href="/DevFun/index.html#courses">Courses</a>
+                    <span class="separator">/</span>
+                    <a href="index.html">AP CSP</a>
+                    <span class="separator">/</span>
+                    <span>Lab: Training an AI Model</span>
+                </nav>
+
+                <button type="button" class="lesson-sidebar-toggle-btn" id="lessonSidebarToggle" aria-label="Toggle course lessons sidebar" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <span>Lessons</span>
+                </button>
+            </div>
+            
+            <header class="lesson-header">
+                <h1>Hands-On Lab: Training an AI Model</h1>
+                <p class="lesson-subtitle">Build and test a real supervised image or audio classifier in your browser—and intentionally break it to uncover how training data bias happens.</p>
+            </header>
+
+            <div class="lesson-content">
+
+                <blockquote>
+                    <strong>AP CSP Exam Connection: Training Data &amp; Algorithmic Bias</strong>
+                    <p>On the AP Computer Science Principles exam (<strong>Topic IOC-1.D</strong>), you are tested on how <strong>bias</strong> enters computing innovations. Machine learning algorithms do not invent prejudice on their own—they amplify patterns, blind spots, and imbalances present in the <strong>training data</strong> selected by humans.</p>
+                </blockquote>
+
+                <h2><span class="step-num">1.</span> How Supervised Learning Works</h2>
+                <p>Today you will train a <strong>Supervised Machine Learning</strong> classifier using <a href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener noreferrer">Google Teachable Machine</a>. Unlike traditional coding where you write explicit <code>if / else</code> logic, supervised learning follows a three-step pipeline:</p>
+
+                <table class="truth-table">
+                    <thead>
+                        <tr>
+                            <th>Pipeline Stage</th>
+                            <th>What Happens</th>
+                            <th>Key Pitfall</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Data Collection &amp; Labeling</strong></td>
+                            <td>You gather dozens of image or audio examples and assign each group a target category label (e.g., <em>"Thumbs Up"</em> vs. <em>"Thumbs Down"</em>).</td>
+                            <td>If all examples look identical (same angle, lighting, or background), the model memorizes the background instead of the object.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Model Training</strong></td>
+                            <td>The neural network passes over your examples multiple times (<strong>epochs</strong>), adjusting millions of internal weights to separate the classes.</td>
+                            <td>Too few training examples causes <strong>overfitting</strong>—high accuracy on training samples, poor accuracy on real-world tests.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Live Inference &amp; Testing</strong></td>
+                            <td>New webcam frames or microphone audio are fed into the trained model, which outputs probability percentages for each class.</td>
+                            <td>When shown an unfamiliar object not in any class, the model is still forced to guess one of its trained labels!</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2><span class="step-num">2.</span> Lab Part A: Build a Working Classifier</h2>
+                <ol>
+                    <li>Open <a href="https://teachablemachine.withgoogle.com/train" target="_blank" rel="noopener noreferrer">teachablemachine.withgoogle.com/train</a> and select <strong>Image Project &rarr; Standard image model</strong> (or <strong>Audio Project</strong> if using a microphone).</li>
+                    <li>Create <strong>three distinct classes</strong>:
+                        <ul>
+                            <li><strong>Class 1:</strong> First object or gesture (e.g., <em>Rock / Peace Sign / Pen</em>)</li>
+                            <li><strong>Class 2:</strong> Second object or gesture (e.g., <em>Paper / Open Hand / Notebook</em>)</li>
+                            <li><strong>Class 3:</strong> <strong>"Neutral / Background"</strong> (Crucial! Capture empty background frames with no object so the model knows when nothing is happening).</li>
+                        </ul>
+                    </li>
+                    <li>Record <strong>40&ndash;60 samples per class</strong>. Vary the distance from the camera, angle, and position in the frame.</li>
+                    <li>Click <strong>Train Model</strong> (keep the browser tab active while weights adjust).</li>
+                    <li>Test your model in the live <strong>Preview</strong> panel and record the confidence bars.</li>
+                </ol>
+
+                <h2><span class="step-num">3.</span> Lab Part B: Deliberately Break Your Model (Bias &amp; Edge Cases)</h2>
+                <p>Engineers learn the most about AI by stress-testing where it fails. Run these two experiments on your trained model:</p>
+
+                <blockquote>
+                    <p><strong>Experiment 1: Introduce Training Data Bias</strong></p>
+                    <p>Train a new two-class model (e.g., <em>"Left Hand"</em> vs. <em>"Right Hand"</em>, or <em>"Smiling"</em> vs. <em>"Serious"</em>), but intentionally collect all samples for Class 1 on the <strong>left side of the webcam</strong> and all samples for Class 2 on the <strong>right side of the webcam</strong>.</p>
+                    <p>Now swap positions! What happens when you perform Class 1 on the right side of the screen? Why did the model learn the wrong rule?</p>
+                </blockquote>
+
+                <blockquote>
+                    <p><strong>Experiment 2: Out-of-Distribution Testing</strong></p>
+                    <p>Hold up a completely random object your model was never trained on (such as a water bottle, phone, or backpack). Observe the output confidence percentages. Does the model say <em>"I don't know"</em>, or does it confidently misclassify the object into one of your existing labels?</p>
+                </blockquote>
+
+                <blockquote>
+                    <strong>Real-World Connection: Medical &amp; Facial Recognition Bias</strong>
+                    <p>Just like your webcam experiment learned the wrong visual shortcut when data wasn't diverse, real-world facial recognition and medical diagnostic models fail when trained predominantly on narrow demographic groups or single hospital lighting setups.</p>
+                </blockquote>
+
+                <h2>Check Your Understanding</h2>
+                <ol>
+                    <li>Why was adding a <strong>"Neutral / Background"</strong> class necessary for preventing false predictions when no object is in front of the camera?</li>
+                    <li>In <strong>Experiment 1</strong>, explain what pattern the neural network actually learned instead of the gesture you intended to teach it.</li>
+                    <li>In <strong>Experiment 2</strong>, why couldn't your model output <em>"Unknown Object"</em> when shown something brand new?</li>
+                    <li>Suppose a company trains a hiring AI using 10 years of past employee resumes, where 90% of previous hires happened to be men. Based on what you observed in this lab, what bias will the AI develop, and how should engineers fix the dataset?</li>
+                </ol>
+
+            </div>
+
+            {% include lesson-nav.html %}
+        </article>
+    </main>
+
+    {% include footer.html %}
+</body>
+</html>

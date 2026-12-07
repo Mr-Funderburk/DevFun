@@ -298,31 +298,25 @@ units:
           - "AI"
         status: "coming_soon"
         
-      - title: "Computing Bias"
-        file: ""
-        description: ""
+      - title: "Generative AI & LLMs"
+        file: "generative-ai-llms.html"
+        description: "Tokenization, probabilistic next-token prediction, temperature, and why hallucinations occur."
         topics:
-          - ""
+          - "Generative AI"
+          - "Large Language Models"
+          - "Computing Bias"
         status: "coming_soon"
         
-      - title: "AI Games"
-        file: ""
-        description: ""
+      - title: "Teachable Machines"
+        file: "teachable-machine-lab.html"
+        description: "Training an AI Model with Google Teachable Machine: Supervised learning, training data quality, overfitting, and algorithmic bias."
         topics:
-          - "Moral Machine"
-          - "Quick Draw"
-        status: "coming_soon"
-        
-      - title: "Machine Learning"
-        file: ""
-        description: ""
-        topics:
-          - ""
+          - "Training AI"
         status: "coming_soon"
         
       - title: "Tic Tac Toe"
-        file: ""
-        description: ""
+        file: "tic-tac-toe.html"
+        description: "Build a rule-based heuristic decision engine and explore experience-based reinforcement learning."
         topics:
           - "Project"
         status: "coming_soon"

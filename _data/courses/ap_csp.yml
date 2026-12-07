@@ -292,10 +292,10 @@ units:
         status: "coming_soon"
         
       - title: "AI for Good"
-        file: ""
-        description: ""
+        file: "ai-for-good.html"
+        description: "Understanding that there is good and bad with most advances; AI is no different."
         topics:
-          - ""
+          - "AI"
         status: "coming_soon"
         
       - title: "Computing Bias"

@@ -1,0 +1,191 @@
+---
+course: ap_csp
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AP CSP Weekly Challenge - ROV Beacon Diagnostics: Encode four submarine subsystem statuses into a two-beacon base-4 color signal in Python.">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/DevFun/img/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/DevFun/img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/DevFun/img/favicon-16x16.png">
+
+    <title>Weekly Challenge: ROV Beacon Diagnostics | AP CSP</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/DevFun/css/main.css">
+    <link rel="stylesheet" href="/DevFun/css/code-window.css">
+
+    <script src="/DevFun/js/prism.min.js" defer></script>
+    <script src="/DevFun/js/prism-gml.js" defer></script>
+    <script src="/DevFun/js/code-window.js" defer></script>
+    <script src="/DevFun/js/main.js" defer></script>
+    <script src="/DevFun/js/lesson.js" defer></script>
+</head>
+<body>
+
+    {% include header.html %}
+    {% include lesson-sidebar.html %}
+
+    <main class="container">
+        <article class="lesson-container">
+            <div class="lesson-header-nav">
+                <nav class="breadcrumb">
+                    <a href="/DevFun/index.html">Home</a>
+                    <span class="separator">/</span>
+                    <a href="/DevFun/index.html#courses">Courses</a>
+                    <span class="separator">/</span>
+                    <a href="index.html">AP CSP</a>
+                    <span class="separator">/</span>
+                    <span>Challenge: ROV Beacon Diagnostics</span>
+                </nav>
+
+                <button type="button" class="lesson-sidebar-toggle-btn" id="lessonSidebarToggle" aria-label="Toggle course lessons sidebar" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <span>Lessons</span>
+                </button>
+            </div>
+
+            <header class="lesson-header">
+                <h1>Weekly Challenge: ROV Beacon Diagnostics — Optical Telemetry Encoding</h1>
+                <p class="lesson-subtitle">Compress four submarine subsystem health checks into a two-beacon base-4 color signal.</p>
+            </header>
+
+            <div class="lesson-content">
+                <h2>Introduction</h2>
+                <p>You have been contracted as a firmware engineer for an oceanographic research team operating a deep-sea Remotely Operated Vehicle (ROV). Because radio waves do not travel well through deep water and hull space is tightly constrained, the ROV communicates hardware diagnostics to its support ship using only <strong>two external optical beacons</strong> (a Port beacon on the left and a Starboard beacon on the right).</p>
+
+                <p>During each diagnostic sweep, the ROV checks four critical subsystems in order, each assigned a binary weight based on mission priority:</p>
+                <ol>
+                    <li><strong>Thruster Array:</strong> <code>8</code></li>
+                    <li><strong>Ballast Valve:</strong> <code>4</code></li>
+                    <li><strong>Sonar Transducer:</strong> <code>2</code></li>
+                    <li><strong>Depth Altimeter:</strong> <code>1</code></li>
+                </ol>
+
+                <p>Whenever a subsystem reports <code>FAULT</code> (instead of <code>NOMINAL</code>), its weight is added to a total <strong>Fault Score</strong> (ranging from <code>0</code> to <code>15</code>). To transmit that score to the surface crew, each of the two beacons can display one of four optical states:</p>
+                <ul>
+                    <li><code>dark</code> = <code>0</code></li>
+                    <li><code>amber</code> = <code>1</code></li>
+                    <li><code>cyan</code> = <code>2</code></li>
+                    <li><code>violet</code> = <code>3</code></li>
+                </ul>
+
+                <p>The crew decodes the signal by multiplying the <strong>Port (left)</strong> beacon's value by <code>4</code> and adding the <strong>Starboard (right)</strong> beacon's value: <code>Fault Score = (Port * 4) + Starboard</code>. For example, if the Port beacon glows <code>amber</code> (1) and the Starboard beacon glows <code>cyan</code> (2), the surface crew calculates <code>(1 * 4) + 2 = 6</code>, immediately identifying faults in the Ballast Valve (4) and Sonar Transducer (2).</p>
+
+                <h2>Program Requirements</h2>
+                <blockquote>
+                    <p><strong>Strict Naming &amp; Coding Specifications:</strong></p>
+                    <ul>
+                        <li><strong>File Naming Rule:</strong> Name your Python file <code>rov_beacon_lastname.py</code> where <code>lastname</code> is replaced by your official last name (e.g., <code>rov_beacon_funderburk.py</code>).</li>
+                        <li><strong>Student Identifier Constant:</strong> Define a global variable near the top of your script:
+                            <br><code>NAME = "Your First and Last Name"</code></li>
+                        <li><strong>Function Signature:</strong> Define a function named <code>encode_beacons(status_report)</code> that accepts one string parameter: <code>status_report</code>.</li>
+                        <li><strong>Input &amp; Output Specifications:</strong>
+                            <ul>
+                                <li><code>status_report</code> is a single space-separated string containing four uppercase status words (<code>"NOMINAL"</code> or <code>"FAULT"</code>) corresponding to: <strong>Thruster Array</strong>, <strong>Ballast Valve</strong>, <strong>Sonar Transducer</strong>, and <strong>Depth Altimeter</strong>.</li>
+                                <li>Your function must return a lowercase string formatted as <code>"&lt;port_color&gt; &lt;starboard_color&gt;"</code> separated by a single space (e.g., <code>"amber cyan"</code>).</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </blockquote>
+
+                <h2>Sample Test Cases</h2>
+
+                <table class="truth-table">
+                    <caption>Test Cases Table</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Function Call Parameters</th>
+                            <th scope="col">Expected Return String</th>
+                            <th scope="col">Algorithmic Reasoning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td scope="row" data-label="Test Case"><code>encode_beacons("NOMINAL NOMINAL NOMINAL NOMINAL")</code></td>
+                            <td data-label="Expected Result"><code>dark dark</code></td>
+                            <td>No faults detected (score <code>0</code>): <code>(0 * 4) + 0 = 0</code>.</td>
+                        </tr>
+                        <tr>
+                            <td scope="row" data-label="Test Case"><code>encode_beacons("NOMINAL FAULT FAULT NOMINAL")</code></td>
+                            <td data-label="Expected Result"><code>amber cyan</code></td>
+                            <td>Ballast (<code>4</code>) + Sonar (<code>2</code>) = <code>6</code>: <code>(1 * 4) + 2 = 6</code>.</td>
+                        </tr>
+                        <tr>
+                            <td scope="row" data-label="Test Case"><code>encode_beacons("FAULT NOMINAL NOMINAL FAULT")</code></td>
+                            <td data-label="Expected Result"><code>cyan amber</code></td>
+                            <td>Thruster (<code>8</code>) + Altimeter (<code>1</code>) = <code>9</code>: <code>(2 * 4) + 1 = 9</code>.</td>
+                        </tr>
+                        <tr>
+                            <td scope="row" data-label="Test Case"><code>encode_beacons("FAULT FAULT FAULT FAULT")</code></td>
+                            <td data-label="Expected Result"><code>violet violet</code></td>
+                            <td>All four systems failed (score <code>15</code>): <code>(3 * 4) + 3 = 15</code>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Test Your Code Locally</h3>
+                <p>Copy and paste the test harness below into the bottom of your Python file to run automated checks against the sample inputs:</p>
+
+                <div class="code-window">
+                    <div class="code-window-header">
+                        <div class="code-window-left">
+                            <div class="window-dots dots-mac">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <span class="window-filename">rov_beacon_lastname.py</span>
+                        </div>
+                        <div class="code-window-right">
+                            <span class="code-lang-badge">Python</span>
+                            <button class="copy-code-btn" type="button" aria-label="Copy code to clipboard">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                                </svg>
+                                <span>Copy code</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="code-window-body">
+                        <pre><code class="language-python">if __name__ == "__main__":
+    sample_tests = [
+        ("NOMINAL NOMINAL NOMINAL NOMINAL", "dark dark"),
+        ("NOMINAL FAULT FAULT NOMINAL", "amber cyan"),
+        ("FAULT NOMINAL NOMINAL FAULT", "cyan amber"),
+        ("FAULT FAULT FAULT FAULT", "violet violet")
+    ]
+
+    print("\n--- RUNNING LOCAL TESTS ---")
+    passed = 0
+    for status_report, expected in sample_tests:
+        actual = encode_beacons(status_report)
+        if actual == expected:
+            print(f"PASS for input {status_report!r}")
+            passed += 1
+        else:
+            print(f"FAIL for input {status_report!r}\n--- Expected ---\n{expected}\n--- Got ---\n{actual}\n")
+
+    print(f"Result: {passed}/{len(sample_tests)} sample tests passed.\n")</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            {% include lesson-nav.html %}
+        </article>
+    </main>
+
+    {% include footer.html %}
+</body>
+</html>

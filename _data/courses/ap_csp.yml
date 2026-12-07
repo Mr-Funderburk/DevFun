@@ -563,6 +563,13 @@ units:
         topics:
           - "Challenge"
         status: "published"
+        
+      - title: "Beacon Diagnostics"
+        file: "challenge-beacon-diagnostics.html"
+        description: "Encode four submarine subsystem statuses into a two-beacon base-4 color signal in Python."
+        topics:
+          - "Challenge"
+        status: "published"
 
   - title: "Create PT Prep"
     lessons:

@@ -1,0 +1,245 @@
+---
+course: ap_csp
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AP CSP Lesson - What is AI?: Separating true Artificial Intelligence from traditional rule-based software, demystifying the black box, and exploring how models learn from data.">
+    <title>What is Artificial Intelligence? | AP CSP</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/DevFun/css/main.css">
+    <link rel="stylesheet" href="/DevFun/css/code-window.css">
+
+    <script src="/DevFun/js/prism.min.js" defer></script>
+    <script src="/DevFun/js/prism-gml.js" defer></script>
+    <script src="/DevFun/js/code-window.js" defer></script>
+    <script src="/DevFun/js/main.js" defer></script>
+    <script src="/DevFun/js/lesson.js" defer></script>
+</head>
+<body>
+
+    {% include header.html %}
+    {% include lesson-sidebar.html %}
+
+    <main class="container">
+        <article class="lesson-container">
+            <div class="lesson-header-nav">
+                <nav class="breadcrumb">
+                    <a href="/DevFun/index.html">Home</a>
+                    <span class="separator">/</span>
+                    <a href="/DevFun/index.html#courses">Courses</a>
+                    <span class="separator">/</span>
+                    <a href="index.html">AP CSP</a>
+                    <span class="separator">/</span>
+                    <span>What is AI?</span>
+                </nav>
+
+                <button type="button" class="lesson-sidebar-toggle-btn" id="lessonSidebarToggle" aria-label="Toggle course lessons sidebar" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <span>Lessons</span>
+                </button>
+            </div>
+            
+            <header class="lesson-header">
+                <h1>What is Artificial Intelligence?</h1>
+                <p class="lesson-subtitle">Separate true AI from everyday automation, demystify the "black box," and uncover how machines actually learn patterns from data.</p>
+            </header>
+
+            <div class="lesson-content">
+
+                <blockquote>
+                    <strong>Core Principle: Math &amp; Patterns, Not Magic</strong>
+                    <p>Modern Artificial Intelligence often feels like magic—or an impenetrable "black box" with a mind of its own. In reality, AI is neither conscious nor magical. Every AI system is built from <strong>data, statistical patterns, probability, and linear algebra</strong> running on standard computer hardware.</p>
+                </div>
+
+                <h2><span class="step-num">1.</span> Defining Artificial Intelligence</h2>
+                <p>Saying "AI is a program that makes decisions based on input" is far too broad—a basic thermostat or a vending machine does that! In computer science, <strong>Artificial Intelligence (AI)</strong> refers to computational systems designed to perform tasks that normally require human cognitive abilities—such as visual perception, speech recognition, language translation, and strategic decision-making—by <strong>learning patterns from data rather than following hard-coded step-by-step rules</strong>.</p>
+
+                <p>The clearest way to understand AI is to compare how a human programmer solves a problem in <strong>Traditional Software</strong> versus <strong>Machine Learning (Modern AI)</strong>:</p>
+
+                <table class="truth-table">
+                    <thead>
+                        <tr>
+                            <th>Dimension</th>
+                            <th>Traditional Rule-Based Software</th>
+                            <th>Artificial Intelligence (Machine Learning)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>How Logic is Created</strong></td>
+                            <td>A human programmer explicitly writes every <code>if / else</code> rule by hand.</td>
+                            <td>An algorithm discovers its own mathematical rules by analyzing thousands of labeled examples.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Formula</strong></td>
+                            <td><code>Rules + Input Data &rarr; Output</code></td>
+                            <td><code>Input Data + Expected Answers &rarr; Learned Model (Rules)</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Handling New Edge Cases</strong></td>
+                            <td>Breaks or fails unless a programmer manually updates the source code.</td>
+                            <td>Generalizes from learned patterns to make probabilistic predictions on brand-new inputs.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Output Nature</strong></td>
+                            <td>Deterministic (100% predictable given the same input).</td>
+                            <td>Probabilistic (outputs confidence scores, e.g., <em>"94% likely to be a stop sign"</em>).</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2><span class="step-num">2.</span> What IS AI vs. What IS NOT AI</h2>
+                <p>Because "AI" has become a popular marketing buzzword, companies frequently label ordinary software automation as "AI-powered." Use the comparison below to spot the difference:</p>
+
+                <table class="truth-table">
+                    <thead>
+                        <tr>
+                            <th>System / Technology</th>
+                            <th>Is It AI?</th>
+                            <th>Why or Why Not?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Smart Thermostat (Set to 72&deg;F)</strong></td>
+                            <td><strong>Not AI</strong></td>
+                            <td>Follows a rigid, static threshold rule: <code>if temp &gt; 72: turn_on_ac()</code>. It never learns or adapts on its own.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Video Game Enemy Patrolling a Hallway</strong></td>
+                            <td><strong>Not AI</strong></td>
+                            <td>Uses a scripted state machine (<em>Walk 10 steps &rarr; Turn 180&deg; &rarr; Repeat</em>). Gamers call this "enemy AI," but technically it is hard-coded logic.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Spreadsheet <code>SUM()</code> or Calculator</strong></td>
+                            <td><strong>Not AI</strong></td>
+                            <td>Executes deterministic arithmetic formulas faster than humans, without pattern recognition or adaptation.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Email Spam Filter</strong></td>
+                            <td><strong>Yes (AI)</strong></td>
+                            <td>Trained on millions of emails to recognize evolving combinations of suspicious wording, sender patterns, and formatting—even for scams it has never seen before.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>FaceID / Photo Facial Grouping</strong></td>
+                            <td><strong>Yes (AI)</strong></td>
+                            <td>No programmer could write <code>if</code> statements for every angle, lighting condition, or haircut. A neural network learns geometric facial features directly from image data.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Navigation Route Rerouting (Waze / Maps)</strong></td>
+                            <td><strong>Yes (AI)</strong></td>
+                            <td>Combines historical traffic patterns, live GPS speeds, and weather data to predict future congestion before you reach the highway.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2><span class="step-num">3.</span> Inside the "Black Box": How AI Actually Works</h2>
+                <p>Why do people call AI a "black box"? When a traditional program makes a mistake, a programmer can read line 42 of the code and see the exact <code>if</code> statement that caused the bug. In a modern neural network, the "logic" isn't written in readable Python lines—it is stored inside millions or billions of numerical dials called <strong>weights</strong> and <strong>biases</strong>.</p>
+
+                <p>Every modern AI system operates through three transparent, logical stages:</p>
+
+                <ol>
+                    <li><strong>Stage 1: Training Data (The Fuel):</strong> Engineers gather massive datasets—such as thousands of X-ray scans labeled <em>"Healthy"</em> or <em>"Fracture"</em>, or billions of sentences of human text. If the training data is incomplete or biased, the AI will inherit those exact flaws.</li>
+                    <li><strong>Stage 2: Training &amp; Optimization (Adjusting the Dials):</strong> At the start of training, the AI's internal numbers (weights) are completely random, so its guesses are terrible. During training, the system makes a prediction, measures how far off it was using a mathematical <strong>loss function</strong>, and nudges its internal weights slightly in the direction that reduces the error. Repeating this millions of times tunes the model to recognize subtle patterns.</li>
+                    <li><strong>Stage 3: Inference (Making Predictions):</strong> Once trained, the model is deployed. When you give it a brand-new photo or prompt, it multiplies your input through those tuned mathematical weights to calculate the most probable output.</li>
+                </ol>
+
+                <h2><span class="step-num">4.</span> Code Demonstration: Hard-Coded Rules vs. Learned Weights</h2>
+                <p>Consider trying to write a program that detects whether a short text message is <strong>Spam</strong>. Look at the contrast between trying to hand-code every keyword rule versus a simplified scoring model that learns weights from examples:</p>
+
+                <div class="code-window">
+                    <div class="code-window-header">
+                        <div class="code-window-left">
+                            <div class="window-dots dots-mac">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <span class="window-filename">rules_vs_ai.py</span>
+                        </div>
+                        <div class="code-window-right">
+                            <span class="code-lang-badge">Python</span>
+                            <button class="copy-code-btn" type="button" aria-label="Copy code to clipboard">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                                </svg>
+                                <span>Copy code</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="code-window-body">
+                        <pre><code class="language-python"># APPROACH 1: Traditional Rule-Based Programming (NOT AI)
+# Fragile: Spammers easily bypass this by spelling "Fr33" instead of "Free"
+def rule_based_spam_check(message):
+    msg = message.lower()
+    if "free money" in msg or "act now" in msg or "winner" in msg:
+        return "SPAM"
+    return "NOT SPAM"
+
+
+# APPROACH 2: Weighted Feature Scoring (How ML Models Represent Knowledge)
+# Instead of rigid if/else rules, training adjusts numerical weights for signals
+LEARNED_WEIGHTS = {
+    "urgent": 2.4,
+    "account": 1.1,
+    "click": 1.8,
+    "meeting": -2.5,   # Negative weight pushes away from spam
+    "homework": -3.0
+}
+BIAS = -1.5  # Baseline threshold offset
+
+def ml_spam_predictor(message):
+    score = BIAS
+    for word in message.lower().split():
+        # Strip basic punctuation and add learned weight if signal exists
+        clean_word = word.strip(".,!?")
+        score += LEARNED_WEIGHTS.get(clean_word, 0.0)
+
+    # Convert raw score into a decision threshold
+    prediction = "SPAM" if score > 0 else "NOT SPAM"
+    return f"{prediction} (Confidence Score: {score:.2f})"
+
+
+print(rule_based_spam_check("Urgent: click link to verify your account!"))
+print(ml_spam_predictor("Urgent: click link to verify your account!"))
+print(ml_spam_predictor("Urgent: click link to submit your homework!"))</code></pre>
+                    </div>
+                </div>
+
+                <p>Notice what happens in the third line of output: even though the message contains the suspicious words <code>"urgent"</code> and <code>"click"</code>, the strong negative weight on <code>"homework"</code> balances the math and classifies it as legitimate! In a real AI system, a computer automatically discovers millions of these positive and negative weights from training data rather than having a human type them out.</p>
+
+                <blockquote>
+                    <strong>Important Takeaway: Intelligence vs. Autonomy</strong>
+                    <p>Even the most advanced AI systems today are forms of <strong>Narrow AI</strong>—tools trained to excel at specific pattern-recognition or generation tasks. They do not have feelings, personal beliefs, or independent desires; they calculate mathematical probabilities based on the data humans provide.</p>
+                </div>
+
+                <h2>Check Your Understanding</h2>
+                <ol>
+                    <li>In your own words, explain why a basic thermostat or a calculator is <strong>not</strong> considered Artificial Intelligence, even though both take inputs and produce decisions.</li>
+                    <li>How does the development workflow of <strong>Machine Learning</strong> differ from traditional rule-based programming?</li>
+                    <li>Why do computer scientists sometimes refer to complex AI models as a "black box," and what is actually stored inside that box?</li>
+                    <li>Look at the <code>ml_spam_predictor</code> example above. Suppose a new type of scam message uses the word <code>"giftcard"</code> repeatedly, and the model fails to catch it. How would a traditional programmer fix that bug versus how an AI engineer would fix it?</li>
+                    <li>Identify two apps or devices you used today and classify each as either <strong>Rule-Based Automation</strong> or <strong>True AI</strong>, justifying your reasoning.</li>
+                </ol>
+
+            </div>
+
+            {% include lesson-nav.html %}
+        </article>
+    </main>
+
+    {% include footer.html %}
+</body>
+</html>

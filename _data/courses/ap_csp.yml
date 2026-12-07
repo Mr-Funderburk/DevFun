@@ -285,8 +285,8 @@ units:
         status: "published"
 
       - title: "What is AI?"
-        file: ""
-        description: ""
+        file: "what-is-ai.html"
+        description: "Separating true Artificial Intelligence from traditional rule-based software, demystifying the black box, and exploring how models learn from data."
         topics:
           - "AI"
         status: "coming_soon"

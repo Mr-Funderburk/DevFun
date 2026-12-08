@@ -289,14 +289,14 @@ units:
         description: "Separating true Artificial Intelligence from traditional rule-based software, demystifying the black box, and exploring how models learn from data."
         topics:
           - "AI"
-        status: "coming_soon"
+        status: "published"
         
       - title: "AI for Good"
         file: "ai-for-good.html"
         description: "Understanding that there is good and bad with most advances; AI is no different."
         topics:
           - "AI"
-        status: "coming_soon"
+        status: "published"
         
       - title: "Generative AI & LLMs"
         file: "generative-ai-llms.html"

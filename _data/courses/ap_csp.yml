@@ -305,14 +305,23 @@ units:
           - "Generative AI"
           - "Large Language Models"
           - "Computing Bias"
-        status: "coming_soon"
+        status: "published"
+
+      - title: "Prompting Generative AI"
+        file: "prompting-generative-ai.html"
+        description: "Write effective prompts, refine AI responses, and use generative AI critically and responsibly."
+        topics:
+          - "Prompting"
+          - "AI Literacy"
+          - "Responsible AI Use"
+        status: "published"
         
       - title: "Teachable Machines"
         file: "teachable-machine-lab.html"
         description: "Training an AI Model with Google Teachable Machine: Supervised learning, training data quality, overfitting, and algorithmic bias."
         topics:
           - "Training AI"
-        status: "coming_soon"
+        status: "published"
         
       - title: "Tic Tac Toe"
         file: "tic-tac-toe.html"

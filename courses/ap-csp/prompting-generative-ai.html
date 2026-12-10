@@ -1,0 +1,183 @@
+---
+course: ap_csp
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AP CSP lesson on writing effective prompts for generative AI, improving results through iteration, and checking AI output responsibly.">
+    <title>Prompting Generative AI | AP CSP</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/DevFun/css/main.css">
+    <link rel="stylesheet" href="/DevFun/css/code-window.css">
+
+    <script src="/DevFun/js/prism.min.js" defer></script>
+    <script src="/DevFun/js/prism-gml.js" defer></script>
+    <script src="/DevFun/js/code-window.js" defer></script>
+    <script src="/DevFun/js/main.js" defer></script>
+    <script src="/DevFun/js/lesson.js" defer></script>
+</head>
+<body>
+
+    {% include header.html %}
+    {% include lesson-sidebar.html %}
+
+    <main class="container">
+        <article class="lesson-container">
+            <div class="lesson-header-nav">
+                <nav class="breadcrumb">
+                    <a href="/DevFun/index.html">Home</a>
+                    <span class="separator">/</span>
+                    <a href="/DevFun/index.html#courses">Courses</a>
+                    <span class="separator">/</span>
+                    <a href="index.html">AP CSP</a>
+                    <span class="separator">/</span>
+                    <span>Prompting Generative AI</span>
+                </nav>
+
+                <button type="button" class="lesson-sidebar-toggle-btn" id="lessonSidebarToggle" aria-label="Toggle course lessons sidebar" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <span>Lessons</span>
+                </button>
+            </div>
+            
+            <header class="lesson-header">
+                <h1>Prompting Generative AI</h1>
+                <p class="lesson-subtitle">Learn to give AI tools like Gemini and ChatGPT useful direction, improve results through iteration, and recognize when to check their work—or do the task yourself.</p>
+            </header>
+
+            <div class="lesson-content">
+                <blockquote>
+                    <strong>A Prompt Is an Instruction, Not a Guarantee</strong>
+                    <p>A <strong>prompt</strong> is the input or instruction you give a generative AI system. A clear prompt can make an answer more useful, but it cannot guarantee that the answer is correct. The model still generates a response based on learned patterns; it does not automatically know your unstated goals or verify every claim.</p>
+                </blockquote>
+
+                <h2><span class="step-num">1.</span> Give the Model a Clear Job</h2>
+                <p>Imagine asking a classmate, <em>"Help me with science."</em> They would need to ask what topic, what kind of help, and how much you already understand. An AI model faces the same ambiguity. A more useful prompt supplies the information that matters.</p>
+
+                <p>Use this flexible checklist to plan a prompt:</p>
+                <table class="truth-table">
+                    <thead>
+                        <tr>
+                            <th>Part</th>
+                            <th>What to include</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Goal</strong></td>
+                            <td>What do you want the model to do?</td>
+                            <td>Explain how binary place values work.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Context</strong></td>
+                            <td>What should it know about the situation or audience?</td>
+                            <td>I am a beginner who knows decimal place value.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Constraints</strong></td>
+                            <td>What should it include, avoid, or keep within a limit?</td>
+                            <td>Use powers of two; avoid assuming I know exponents.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Format</strong></td>
+                            <td>What should the response look like?</td>
+                            <td>Give a short explanation, one worked example, and one practice question.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>You do not need all four parts every time. Include the details that would change the answer. A prompt is not better just because it is longer.</p>
+
+                <h2><span class="step-num">2.</span> Compare Vague and Specific Prompts</h2>
+                <p>Suppose you want help understanding a Python error. This prompt gives the AI almost nothing to work with:</p>
+                <blockquote>
+                    <p><code>Fix my code.</code></p>
+                </blockquote>
+                <p>A more useful prompt gives the goal, the relevant code and error, and a boundary that helps you learn instead of simply copying an answer:</p>
+                <blockquote>
+                    <p><code>I am learning Python functions. This code should return the largest number in a list, but it always returns the first number. Explain the likely logic mistake and give me one hint before showing a corrected version. Keep the explanation beginner-friendly.</code></p>
+                </blockquote>
+                <p>When sharing code, include only the relevant section and the exact error message. Remove passwords, API keys, names, private messages, or any other sensitive information first.</p>
+
+                <h2><span class="step-num">3.</span> Treat Prompting as a Conversation</h2>
+                <p>You rarely need to write a perfect prompt on the first try. Review the response, notice what is missing, and add a focused follow-up. For example:</p>
+                <ol>
+                    <li><strong>Start:</strong> Ask for a beginner-friendly explanation of binary numbers.</li>
+                    <li><strong>Check:</strong> The answer uses unfamiliar math vocabulary.</li>
+                    <li><strong>Refine:</strong> Ask it to explain those terms with a concrete example and no assumed knowledge of exponents.</li>
+                    <li><strong>Test your understanding:</strong> Ask for a new practice problem, solve it yourself, and ask for feedback on your reasoning.</li>
+                </ol>
+                <p>You can also ask the model to ask you clarifying questions before it begins. That can help when your goal is complicated or underspecified—but you still need to decide whether its questions and answer fit your situation.</p>
+
+                <h2><span class="step-num">4.</span> Where AI Can Shine</h2>
+                <p>Generative AI is often useful when you want a quick starting point, several alternatives, or low-stakes help that a person can review. Try prompts like these:</p>
+                <ul>
+                    <li><strong>Brainstorming:</strong> "Suggest five project ideas that use loops and lists. For each, include one feature that a beginner could finish in a class period."</li>
+                    <li><strong>Changing the explanation:</strong> "Explain what a Python parameter is using a cooking analogy, then give a precise definition."</li>
+                    <li><strong>Practice:</strong> "Quiz me on binary-to-decimal conversion one question at a time. Wait for my answer before explaining."</li>
+                    <li><strong>Feedback:</strong> "Review this paragraph for unclear sentences. Point out the issues, but do not rewrite it for me."</li>
+                    <li><strong>Organizing information:</strong> "Turn these notes I wrote into a checklist. Do not add facts that are not in my notes."</li>
+                </ul>
+                <p>These tasks benefit from generating options or adapting language. You remain responsible for choosing, checking, and improving the result.</p>
+
+                <h2><span class="step-num">5.</span> Where AI Often Struggles</h2>
+                <p>A fluent response can still be wrong. The model can produce a plausible answer without having checked whether it is true. Be especially careful when the task depends on:</p>
+                <ul>
+                    <li><strong>Current information:</strong> Rules, prices, events, and software features can change. A model may not have up-to-date information or access to the source you need.</li>
+                    <li><strong>Exact facts and citations:</strong> It may invent a quotation, source, statistic, or link that looks convincing. Open the source and verify that it supports the claim.</li>
+                    <li><strong>Precise calculations or code behavior:</strong> A small arithmetic or logic error can hide inside a confident explanation. Calculate independently, run code with appropriate test cases, and inspect the results.</li>
+                    <li><strong>Missing context:</strong> If a question has several interpretations, the model may choose one without telling you. State your assumptions or ask it to clarify.</li>
+                    <li><strong>Fairness and perspective:</strong> Outputs can repeat stereotypes or overlook experiences that were less represented in training data. Consider who is included, who is missing, and what evidence supports the answer.</li>
+                </ul>
+                <blockquote>
+                    <strong>Confidence Is Not Evidence</strong>
+                    <p>Asking an AI to "be accurate" or "double-check" may improve a response, but it does not turn the model into a fact-checker. Verify important claims using reliable sources, and follow your teacher's directions for schoolwork.</p>
+                </blockquote>
+
+                <h2><span class="step-num">6.</span> Use AI Responsibly</h2>
+                <ul>
+                    <li><strong>Protect privacy:</strong> Do not enter personal, confidential, or identifying information unless you have permission and understand how the tool handles it. Use fictional or anonymized examples instead.</li>
+                    <li><strong>Keep your own thinking visible:</strong> Follow class rules. If AI help is allowed, use it to learn and be transparent about how you used it. Do not present generated work as your own when that is not allowed.</li>
+                    <li><strong>Respect other people's work:</strong> Follow the tool's terms and your school's rules for sources, attribution, and reuse. AI-generated text is not automatically original, accurate, or free of copyright concerns.</li>
+                    <li><strong>Use human judgment for high-stakes choices:</strong> Do not rely on a chatbot alone for medical, legal, financial, or safety-critical decisions. Ask a qualified person and consult authoritative sources.</li>
+                </ul>
+
+                <h2>Practice: Build an AP CSP Study Guide with AI</h2>
+                <p>We are about halfway through the year, so use an approved AI tool to help create a study guide for the AP CSP topics your class has covered so far. The goal is to practice making a prompt more useful—not to let AI do your studying for you.</p>
+                <ol>
+                    <li><strong>Choose your scope:</strong> Pick a few topics from this class that you want to review. Use your class notes, assignments, or course lesson list to decide what belongs in the guide.</li>
+                    <li><strong>Start vague:</strong> Enter this prompt: <code>Make me a study guide for AP CSP.</code> Look at the response. What is missing, too broad, or not useful for your class?</li>
+                    <li><strong>Refine it:</strong> Improve the prompt at least twice. Add relevant context (the topics you studied and who the guide is for), constraints (what to include or leave out), and a format that will help you study. For example, you might request key ideas in plain language, a worked example, practice questions, and an answer key with explanations.</li>
+                    <li><strong>Run your final prompt:</strong> Submit the version you think will work best. If the result is still too broad, confusing, or incomplete, ask a follow-up and keep track of that change too.</li>
+                    <li><strong>Check the result:</strong> Compare important definitions, examples, and answers with your class materials. Correct or flag anything unsupported, inaccurate, or outside the topics you covered. An instruction to "be accurate" does not replace checking.</li>
+                </ol>
+
+                <h3>Your Deliverable</h3>
+                <p>Submit one document containing:</p>
+                <ul>
+                    <li><strong>Your prompt trail:</strong> The original vague prompt, each revised version, and a brief note about what you changed and why.</li>
+                    <li><strong>Your finished prompt:</strong> Clearly identify the final version you used.</li>
+                    <li><strong>The AI's result:</strong> Include the study guide generated by your finished prompt (and any follow-up that changed it).</li>
+                    <li><strong>Your review:</strong> Point out at least one detail you checked against class materials. Note any correction or missing information you found; if you found none, explain what you checked and how.</li>
+                    <li><strong>A short reflection:</strong> What made the final prompt more effective? What will you still need to learn or practice yourself?</li>
+                </ul>
+                <p>Follow your teacher's directions about approved tools and sharing AI-assisted work. Do not include private or identifying information in your prompts, and present the AI-generated guide as AI output—not as work you created on your own.</p>
+            </div>
+
+            {% include lesson-nav.html %}
+        </article>
+    </main>
+
+    {% include footer.html %}
+</body>
+</html>
